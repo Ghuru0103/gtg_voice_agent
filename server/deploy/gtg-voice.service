@@ -1,0 +1,31 @@
+[Unit]
+Description=GTG Voice TLS relay
+After=network.target
+
+[Service]
+Type=simple
+User=gtg-voice
+Group=gtg-voice
+WorkingDirectory=/opt/gtg_voice/server
+EnvironmentFile=/etc/gtg-voice/relay.env
+ExecStart=/usr/bin/node /opt/gtg_voice/server/dist/main.js
+StateDirectory=gtg-voice
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+MemoryMax=384M
+TasksMax=48
+
+[Install]
+WantedBy=multi-user.target
