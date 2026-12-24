@@ -41,6 +41,8 @@ class Config:
             val = p.setdefault(key, default)
             if type(val) is not int or not lo <= val <= hi:
                 raise ValueError(f"Invalid {key}")
+        if type(p.setdefault("tool_calling", True)) is not bool:
+            raise ValueError("provider.tool_calling must be true or false")
         if p.get("api_key_env") and not os.environ.get(p["api_key_env"]):
             raise ValueError("Missing model provider credential")
         m = dict(raw.get("mcp", {}))

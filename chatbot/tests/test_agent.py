@@ -81,6 +81,18 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         await self.chat("show the tasks I should do")
         for t in self.model.last_tools:
             self.assertNotIn("account_id",t["function"]["parameters"]["properties"])
+    async def test_tamil_first_no_unverified_model_tools(self):
+        self.cfg.provider["tool_calling"]=False
+        r=await self.chat("Create a task, please")
+        self.assertEqual(r["kind"],"answer")
+        self.assertIn("tool calling is disabled",r["message"])
+        self.assertEqual(self.model.calls,0)
+        self.assertEqual((await self.chat("list tasks"))["kind"],"result")
+        self.assertEqual((await self.chat("schedule task | Safe synthetic | 2027-01-15T10:00"))["kind"],"proposal")
+        r=await self.chat("எப்படி இருக்கீங்க?")
+        self.assertEqual(r["kind"],"answer")
+        self.assertEqual(self.model.calls,1)
+        self.assertIsNone(self.model.last_tools)
     async def test_model_can_only_propose(self):
         self.model.reply={"tool_calls":[{"function":{"name":"tasks_create","arguments":{"title":"Synthetic","due":"2027-01-15T10:00"}}}]}
         out=await self.chat("Create a task")

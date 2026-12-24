@@ -151,6 +151,11 @@ class Engine:
         # Candidate filtering is conservative: if no recognized workflow word,
         # prefer normal chat or ask the user to use an explicit quick command.
         workflow = re.search(r"\b(lead[s]?|follow[ -]?up[s]?|task[s]?|calendar|schedule|appointment[s]?|call[s]?|remind|reminder[s]?)\b|லீட்|பணி|ஃபாலோ|காலண்டர்|அழை|நினைவூட்ட|சந்திப்பு",message,re.I)
+        if workflow and not self.config.provider.get("tool_calling",True):
+            # Some Tamil-first local models use a different tool syntax. Do not
+            # trust unverified output as native tool calls. Support every MCP
+            # route through explicit deterministic commands instead.
+            return {"kind":"answer","message":"This model's tool calling is disabled. Use an exact command for MCP actions. "+self.help()}
         if workflow:
             try:
                 specs=await self.mcp.discover()
@@ -182,6 +187,8 @@ class Engine:
         msg=await self.model.chat([{"role":"system","content":system},*s.history,{"role":"user","content":message}],functions or None)
         calls=msg.get("tool_calls") or []
         if calls:
+            if not self.config.provider.get("tool_calling",True):
+                raise MCPError("Model tool calling is disabled; use an exact command.")
             if not isinstance(calls,list) or len(calls)!=1:
                 raise MCPError("Please request one tool operation at a time.")
             try:

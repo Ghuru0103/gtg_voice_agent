@@ -62,6 +62,30 @@ The GTG-style connector supports leads, calls, follow-ups, calendar events; its 
 - For other providers, configure `"kind":"openai-compatible"`, `"url":"https://provider.example/v1"`, `"model":"model-id"`, `"api_key_env":"PROVIDER_API_KEY"`. To use local llama.cpp, point it to `http://127.0.0.1:8081/v1` with the model alias and enable tool-compatible chat template. Remote providers may cost money and receive message content; choose local for privacy and free inference. No remote provider is enabled by default.
 - [Ollama chat API](https://docs.ollama.com/api/chat) and [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk).
 
+## Optional Tamil-first local model
+
+For Tamil free-form conversation, [Agaram 2.5B Instruct v2 Q4_K_M](https://huggingface.co/dsashwin/agaram-2.5b-instruct-v2-gguf) is an Apache-2.0, approximately 1.56 GB quantized model, separate from this source bundle. Its model card documents Ollama imports and llama.cpp ChatML support; the latter was tested on CPU by this project's model team. Use a recent llama.cpp build supporting the qwen35 tokenizer. Download only from the identified model repository, verify its published SHA256SUMS, and retain LICENSE/NOTICE.
+
+```sh
+llama-server -m agaram-2.5b-instruct-v2-Q4_K_M.gguf --alias agaram-tamil --host 127.0.0.1 --port 8081 -ngl 0 -t 4 -c 2048 -np 1 --jinja --reasoning off
+```
+
+Use this provider configuration in the chatbot configuration; preserve the existing MCP settings:
+
+```json
+{
+  "kind": "openai-compatible",
+  "url": "http://127.0.0.1:8081/v1",
+  "model": "agaram-tamil",
+  "context": 2048,
+  "max_tokens": 128,
+  "timeout": 90,
+  "tool_calling": false
+}
+```
+
+The model card also documents `ollama run hf.co/dsashwin/agaram-2.5b-instruct-v2-gguf:Q4_K_M`; this integration was not runtime-tested here. Ollama users can set kind to `ollama`, URL to the loopback Ollama endpoint, and model to that Ollama tag. Keep `tool_calling: false`: native OpenAI-format tool calling on compact Agaram was not reliable in evaluation. Deterministic quick commands still support real MCP reads and confirmed writes. Free-form Tamil text remains available; model-directed MCP actions are intentionally disabled with that setting. No one-second arbitrary LLM latency guarantee.
+
 ## Security boundaries
 
 Single operator / one configured tenant, one process. Bearer token ≥32 characters, no browser storage, no access-token URL, no application telemetry. Explicit mode allowlist; forced scope fields, schema validation, size bound and no extra properties; deny unknown tools; MCP secrets are server-side. Fixed operator URLs; non-loopback HTTP forbidden; redirects disabled for both transports. Write confirmation is session-bound, one-time and expires in five minutes. Output rendered as text, not HTML. No intentional disk persistence of session messages or records. API limits four simultaneous operations, expires sessions after an hour, caps request/result size, and app default binds only loopback. Do not run directly on the public internet.
