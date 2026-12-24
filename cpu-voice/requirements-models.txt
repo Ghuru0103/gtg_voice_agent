@@ -1,0 +1,17 @@
+# Optional local inference dependencies; tested on Python 3.12 / Linux x86_64.
+# IMPORTANT: install the CPU-only torch 2.10.0 wheel first (see docs/models.md).
+# Newer torch 2.16 removed torch.jit.script used by spaCy dependencies.
+faster-whisper==1.2.1
+soxr==1.2.0
+transformers==5.27.1
+torch==2.10.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+numpy==2.5.5
+soundfile==0.14.0
+misaki[en]==0.9.4
+espeakng-loader==0.2.4
+phonemizer-fork==3.3.2
+spacy==3.8.21
+num2words==0.5.14
+sherpa-onnx==2.0.4

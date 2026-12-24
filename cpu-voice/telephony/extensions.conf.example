@@ -1,0 +1,11 @@
+; Example only: this context is not connected to any trunk or other context.
+; Configure transfer/access only from a trusted consented internal endpoint.
+; Never expose an outbound/general dialing route here.
+[manual-consented-voice]
+exten => 7000,1,NoOp(Private consented voice agent)
+ same => n,Answer()
+ same => n,Set(TIMEOUT(absolute)=300)
+ same => n,Set(AGENT_UUID=${UUID()})
+ same => n,AudioSocket(${AGENT_UUID},127.0.0.1:9019)
+ same => n,Hangup()
+

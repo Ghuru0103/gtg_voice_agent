@@ -1,0 +1,41 @@
+[
+  {
+    "name": "demo",
+    "transport": "stdio",
+    "command": "${PYTHON}",
+    "args": [
+      "-m",
+      "agent.demo_mcp"
+    ],
+    "allow_tools": {
+      "status": {
+        "read_only": true,
+        "allowed_args": [],
+        "description": "Get demo service status (fictional data).",
+        "aliases": [
+          "status",
+          "What is the demo service status?",
+          "டெமோ சேவையின் நிலை என்ன?",
+          "சேவை நிலை"
+        ],
+        "reply_templates": {
+          "en": "The demo service is {demo_status}.",
+          "ta": "டெமோ சேவை இப்போ {demo_status}."
+        },
+        "reply_values": {
+          "ta": {
+            "demo_status": {
+              "open": "திறந்திருக்கு",
+              "closed": "மூடியிருக்கு"
+            }
+          }
+        }
+      },
+      "list_tasks": {
+        "read_only": true,
+        "allowed_args": [],
+        "description": "Read fictional demo tasks."
+      }
+    }
+  }
+]

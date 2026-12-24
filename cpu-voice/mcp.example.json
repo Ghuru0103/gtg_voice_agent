@@ -1,0 +1,16 @@
+[
+  {
+    "name": "product",
+    "transport": "http",
+    "url": "https://YOUR-PRODUCT.example/api/mcp",
+    "headers_from": {"x-mcp-api-key": "PRODUCT_MCP_API_KEY"},
+    "allow_tools": {
+      "get_public_product_status": {
+        "read_only": true,
+        "allowed_args": ["product_id"],
+        "fixed_args": {},
+        "description": "Look up public status of a product by product ID."
+      }
+    }
+  }
+]

@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.venv/
+models/
+__pycache__/
+*.pyc
+*.wav
+*.zip
+mcp.local.json
