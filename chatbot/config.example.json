@@ -1,0 +1,33 @@
+{
+  "provider": {
+    "kind": "ollama",
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen3:0.6b",
+    "context": 2048,
+    "max_tokens": 256,
+    "timeout": 45
+  },
+  "timezone": "Asia/Kolkata",
+  "mcp": {
+    "url": "https://example.com/api/mcp",
+    "transport": "jsonrpc",
+    "headers_env": {"x-mcp-api-key": "GTG_MCP_API_KEY"},
+    "scope": {"account_id": 1, "branch_id": 1},
+    "tools": {
+      "leads_list": {"mode": "read"},
+      "leads_get": {"mode": "read"},
+      "calendar_list": {"mode": "read"},
+      "calls_list": {"mode": "read"},
+      "leads_create": {"mode": "write"},
+      "followups_create": {"mode": "write"},
+      "calendar_schedule": {"mode": "write"}
+    },
+    "routes": {
+      "leads_list": "leads_list",
+      "followups_list": "calls_list",
+      "calendar_list": "calendar_list",
+      "lead_create": "leads_create",
+      "followup_create": "followups_create"
+    }
+  }
+}

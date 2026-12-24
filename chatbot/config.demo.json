@@ -1,0 +1,10 @@
+{
+  "provider":{"kind":"ollama","url":"http://127.0.0.1:11434","model":"qwen3:0.6b","context":2048,"max_tokens":256,"timeout":45},
+  "timezone":"Asia/Kolkata",
+  "mcp":{
+    "url":"http://127.0.0.1:8092/mcp",
+    "transport":"jsonrpc","scope":{"account_id":1,"branch_id":1},
+    "tools":{"leads_list":{"mode":"read"},"calendar_list":{"mode":"read"},"calls_list":{"mode":"read"},"tasks_list":{"mode":"read"},"tasks_create":{"mode":"write"},"leads_create":{"mode":"write"},"followups_create":{"mode":"write"}},
+    "routes":{"leads_list":"leads_list","calendar_list":"calendar_list","followups_list":"calls_list","tasks_list":"tasks_list","task_create":"tasks_create","lead_create":"leads_create","followup_create":"followups_create"}
+  }
+}

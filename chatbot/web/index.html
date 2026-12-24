@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>GTG Chatbot</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><div class="brand">GTG <span>Chatbot</span></div><span id="status" role="status">Offline</span></header>
+<main><section id="login" class="card"><h1>Start a private session</h1><p>CPU-first agent · Tamil &amp; English · MCP tools</p><form id="login-form"><label for="secret">Access token</label><input id="secret" type="password" autocomplete="off" required minlength="32" maxlength="512"><button type="submit">Connect</button></form><p id="login-error" role="alert"></p></section>
+<section id="chat" hidden><div class="top"><span id="model"></span><button class="secondary" id="disconnect">Disconnect</button></div>
+<div id="messages" aria-live="polite" role="log"><article class="assistant">வணக்கம்! Ask about leads, tasks, or follow-ups.</article></div>
+<nav aria-label="Quick commands"><button type="button" data-command="list leads">Leads</button><button type="button" data-command="list calendar today">Today</button><button type="button" data-command="list follow-ups">Follow-ups</button><button type="button" data-command="list tasks">Tasks</button><button type="button" data-command="help">Help</button></nav>
+<form id="composer"><label class="sr" for="message">Your message</label><textarea id="message" rows="2" maxlength="4000" placeholder="Type in Tamil or English…" required></textarea><button id="send" type="submit">Send</button></form></section></main><footer>Local by default · explicit confirmation before MCP writes</footer></body></html>
